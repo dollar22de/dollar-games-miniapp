@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>DOLLAR GAMES</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root{
+  --bg:#080b18;--panel:#11182b;--panel2:#17223a;
+  --blue:#32aaff;--purple:#925bff;--green:#31e6a0;
+  --text:#f5f7ff;--muted:#8995b2;--border:#27334e;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#17264a 0%,#080b18 55%);
+ color:var(--text);font-family:Cairo,sans-serif;min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer;border:0;color:white}
+#loading{
+ position:fixed;inset:0;background:#080b18;z-index:10;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ transition:.5s;
+}
+.logo{
+ font-size:42px;font-weight:900;letter-spacing:3px;
+ background:linear-gradient(90deg,#31dfff,#9c67ff);
+ color:transparent;background-clip:text;
+ text-shadow:0 0 35px #398dff55;
+}
+.loader{width:210px;height:7px;background:#202b43;border-radius:20px;margin-top:25px;overflow:hidden}
+.loader span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .1s}
+#percent{color:var(--muted);margin-top:10px}
+header{
+ position:sticky;top:0;z-index:5;background:#090e1deF;
+ backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+ padding:13px 18px;display:flex;justify-content:space-between;align-items:center;
+}
+.brand{font-size:21px;font-weight:900;color:#fff}
+.brand b{color:var(--blue)}
+.pill{background:#17243b;border:1px solid #314565;padding:6px 12px;border-radius:30px;font-size:12px;color:#9edcff}
+main{max-width:1000px;margin:auto;padding:22px 16px 100px}
+.hero{
+ padding:28px 22px;border:1px solid #34466b;border-radius:24px;
+ background:linear-gradient(125deg,#172e50,#21163e 75%,#11182b);
+ position:relative;overflow:hidden;
+}
+.hero:after{content:"🎮";position:absolute;left:18px;bottom:-22px;font-size:105px;opacity:.15}
+.eyebrow{font-size:11px;color:#8fcfff;letter-spacing:3px}
+h1{font-size:30px;margin:5px 0}
+.hero p{color:#b7c5df;font-size:13px;max-width:470px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 14px}
+.section-title h2{font-size:18px;margin:0}
+.section-title small{color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game{
+ min-height:165px;border:1px solid var(--border);border-radius:20px;
+ padding:17px;background:linear-gradient(145deg,#17233b,#101729);
+ text-align:right;position:relative;overflow:hidden;transition:.2s;
+}
+.game:active{transform:scale(.97)}
+.game .emoji{font-size:42px;display:block;margin-bottom:8px}
+.game strong{font-size:17px}
+.game small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.game .play{position:absolute;left:13px;bottom:13px;background:#263b5d;border-radius:30px;padding:5px 12px;font-size:11px}
+.game:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#398dff18;left:-35px;top:-35px}
+.page{display:none}
+.page.active{display:block;animation:appear .25s}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.back{background:#1b2943;padding:9px 16px;border-radius:12px;margin-bottom:17px}
+.panel{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:20px;margin-top:15px}
+.primary{background:linear-gradient(90deg,#168de8,#7652ed);padding:12px 20px;border-radius:13px;font-weight:800}
+.secondary{background:#25344f;padding:11px 17px;border-radius:12px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mode-grid button{background:#1b2943;border:1px solid #334766;padding:15px;border-radius:14px}
+.mode-grid button:active{background:#285184}
+.muted{color:var(--muted);font-size:12px}
+.board{display:grid;gap:5px;max-width:330px;margin:20px auto}
+.xo-board{grid-template-columns:repeat(3,1fr)}
+.xo-cell{aspect-ratio:1;background:#1b2943;border:1px solid #344968;border-radius:15px;font-size:42px;font-weight:900;color:#61caff}
+.status{text-align:center;color:#b9c8e4;margin:12px}
+.cards{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.uno-card{width:65px;height:95px;border:3px solid white;border-radius:10px;font-size:25px;font-weight:900;box-shadow:0 4px 12px #0006}
+.chess-board{grid-template-columns:repeat(8,1fr);max-width:340px;gap:0;border:4px solid #596b8d}
+.chess-cell{aspect-ratio:1;border-radius:0;font-size:clamp(18px,5vw,29px);padding:0}
+.chess-cell.light{background:#d9d9d1;color:#17223a}
+.chess-cell.dark{background:#657d9c;color:#fff}
+.ludo-board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:340px;margin:20px auto}
+.ludo-cell{aspect-ratio:1;background:#243550;border:1px solid #415778;border-radius:8px;display:grid;place-items:center;font-size:22px}
+footer{text-align:center;color:#63718d;font-size:11px;padding:25px}
+@media(min-width:650px){.games{grid-template-columns:repeat(4,1fr)}.game{min-height:190px}}
+</style>
+</head>
+<body>
+
+<div id="loading">
+ <div class="logo">DOLLAR GAMES</div>
+ <div class="loader"><span id="loadbar"></span></div>
+ <div id="percent">0%</div>
+ <small class="muted" style="margin-top:15px">PREPARING YOUR GAME WORLD</small>
+</div>
+
+<header>
+ <div class="brand">DOLLAR <b>GAMES</b></div>
+ <div class="pill">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+ <section id="home" class="page active">
+  <div class="hero">
+   <div class="eyebrow">WELCOME TO YOUR GAME WORLD</div>
+   <h1>عالمك، ألعابك، تحدياتك</h1>
+   <p>اختار لعبتك المفضلة وابدأ التحدي. استمتع بتجربة DOLLAR GAMES.</p>
+   <button class="primary" onclick="document.getElementById('gamesTitle').scrollIntoView({behavior:'smooth'})">اكتشف الألعاب</button>
+  </div>
+
+  <div class="section-title" id="gamesTitle">
+   <h2>🎮 مكتبة الألعاب</h2><small>4 GAMES</small>
+  </div>
+
+  <div class="games">
+   <button class="game" onclick="openGame('uno')">
+    <span class="emoji">🃏</span><strong>UNO</strong>
+    <small>لعبة الورق والتحدي</small><span class="play">العب الآن ←</span>
+   </button>
+   <button class="game" onclick="openGame('xo')">
+    <span class="emoji">❌</span><strong>XO</strong>
+    <small>تحدي الذكاء والتركيز</small><span class="play">العب الآن ←</span>
+   </button>
+   <button class="game" onclick="openGame('ludo')">
+    <span class="emoji">🎲</span><strong>لودو</strong>
+    <small>سباق الوصول إلى النهاية</small><span class="play">العب الآن ←</span>
+   </button>
+   <button class="game" onclick="openGame('chess')">
+    <span class="emoji">♟️</span><strong>الشطرنج</strong>
+    <small>خطط، فكر، وانتصر</small><span class="play">العب الآن ←</span>
+   </button>
+  </div>
+  <div class="panel">
+   <strong>⚡ DOLLAR GAMES</strong>
+   <p class="muted">منصة ألعاب ترفيهية. اختر اللعبة وابدأ اللعب.</p>
+  </div>
+ </section>
+
+ <section id="gamePage" class="page">
+  <button class="back" onclick="goHome()">← العودة للألعاب</button>
+  <h2 id="gameTitle">اللعبة</h2>
+  <div class="panel">
+   <div class="section-title"><h2>اختار نمط اللعب</h2></div>
+   <div class="mode-grid">
+    <button onclick="startMode('ai')">🤖<br>ضد الكمبيوتر</button>
+    <button onclick="startMode('local')">👥<br>لاعبان على نفس الجهاز</button>
+   </div>
+   <p class="muted" style="margin-top:15px">اللعب الجماعي عبر الإنترنت والغرف الخاصة يحتاجان ربط خدمة خلفية.</p>
+  </div>
+  <div id="playArea"></div>
+ </section>
+</main>
+
+<footer>DOLLAR GAMES · GAME YOUR WAY</footer>
+
+<script>
+let currentGame='';
+let mode='local';
+let xo=['','',''];
+let xoTurn='X';
+let xoOver=false;
+let unoHand=[];
+let unoTop='🔴 5';
+let chessSelected=null;
+let chessTurn='w';
+let ludoPosition=0;
+
+const names={uno:'🃏 UNO',xo:'❌ XO',ludo:'🎲 لودو',chess:'♟️ الشطرنج'};
+
+let progress=0;
+const loader=setInterval(()=>{
+ progress+=2;
+ document.getElementById('loadbar').style.width=progress+'%';
+ document.getElementById('percent').textContent=progress+'%';
+ if(progress>=100){
+  clearInterval(loader);
+  setTimeout(()=>document.getElementById('loading').style.opacity='0',250);
+  setTimeout(()=>document.getElementById('loading').remove(),800);
+ }
+},25);
+
+function openGame(game){
+ currentGame=game;
+ document.getElementById('home').classList.remove('active');
+ document.getElementById('gamePage').classList.add('active');
+ document.getElementById('gameTitle').textContent=names[game];
+ document.getElementById('playArea').innerHTML='';
+}
+function goHome(){
+ document.getElementById('gamePage').classList.remove('active');
+ document.getElementById('home').classList.add('active');
+ document.getElementById('playArea').innerHTML='';
+}
+function startMode(selected){
+ mode=selected;
+ if(currentGame==='xo')startXO();
+ if(currentGame==='uno')startUNO();
+ if(currentGame==='ludo')startLudo();
+ if(currentGame==='chess')startChess();
+}
+function area(html){document.getElementById('playArea').innerHTML=html}
+function startXO(){
+ xo=['','','','','','','','',''];xoTurn='X';xoOver=false;
+ area(`<div class="panel"><h3 style="text-align:center">❌ XO</h3>
+ <div class="status" id="xoStatus">دور اللاعب X</div>
+ <div class="board xo-board">${xo.map((v,i)=>`<button class="xo-cell" onclick="xoMove(${i})" id="xo${i}">${v}</button>`).join('')}</div>
+ <div style="text-align:center"><button class="primary" onclick="startXO()">إعادة اللعب</button></div></div>`);
+}
+function xoMove(i){
+ if(xoOver||xo[i])return;
+ xo[i]=xoTurn;document.getElementById('xo'+i).textContent=xoTurn;
+ if(xoWin(xoTurn)){finishXO('الفائز: '+xoTurn+' 🎉');return}
+ if(xo.every(Boolean)){finishXO('تعادل!');return}
+ xoTurn=xoTurn==='X'?'O':'X';
+ document.getElementById('xoStatus').textContent='دور اللاعب '+xoTurn;
+ if(mode==='ai'&&xoTurn==='O')setTimeout(aiXO,350);
+}
+function xoWin(p){
+ return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
+ .some(line=>line.every(i=>xo[i]===p));
+}
+function finishXO(msg){xoOver=true;document.getElementById('xoStatus').textContent=msg}
+function aiXO(){
+ if(xoOver)return;
+ let empty=xo.map((v,i)=>v?null:i).filter(v=>v!==null);
+ let choice=empty.find(i=>{let a=[...xo];a[i]='O';return xoWinFor(a,'O')});
+ if(choice===undefined)choice=empty.find(i=>{let a=[...xo];a[i]='X';return xoWinFor(a,'X')});
+ if(choice===undefined)choice=empty.includes(4)?4:empty[Math.floor(Math.random()*empty.length)];
+ if(choice!==undefined)xoMove(choice);
+}
+function xoWinFor(a,p){
+ return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(l=>l.every(i=>a[i]===p));
+}
+
+const colors=['🔴','🟡','🟢','🔵'];
+function randomCard(){return colors[Math.floor(Math.random()*4)]+' '+Math.floor(Math.random()*10)}
+function startUNO(){
+ unoHand=Array.from({length:7},randomCard);unoTop=randomCard();
+ renderUNO();
+}
+function renderUNO(){
+ area(`<div class="panel"><h3 style="text-align:center">🃏 UNO</h3>
+ <div class="status">الورقة الحالية: <b>${unoTop}</b></div>
+ <div class="status">أوراقك: ${unoHand.length}</div>
+ <div class="cards">${unoHand.map((c,i)=>`<button class="uno-card" style="background:${c.includes('🔴')?'#d83b50':c.includes('🟡')?'#d5a82c':c.includes('🟢')?'#159b70':'#287acb'}" onclick="unoPlay(${i})">${c}</button>`).join('')}</div>
+ <div style="text-align:center"><button class="primary" onclick="unoDraw()">اسحب ورقة</button> <button class="secondary" onclick="startUNO()">إعادة</button></div>
+ <p class="muted">نسخة تجريبية محلية مبسطة: يمكنك لعب الأوراق أو سحب ورقة.</p></div>`);
+}
+function unoPlay(i){
+ if(!unoHand[i])return;
+ unoTop=unoHand.splice(i,1)[0];
+ if(unoHand.length===0){area('<div class="panel"><h2>🏆 فزت!</h2><button class="primary" onclick="startUNO()">العب مجدداً</button></div>');return}
+ renderUNO();
+}
+function unoDraw(){unoHand.push(randomCard());renderUNO()}
+
+function startLudo(){
+ ludoPosition=0;
+ renderLudo();
+}
+function renderLudo(){
+ let cells=Array.from({length:25},(_,i)=>i===ludoPosition?'🔴':(i===0?'🏁':(i===24?'🏆':'')));
+ area(`<div class="panel"><h3 style="text-align:center">🎲 لودو</h3>
+ <div class="status">موقع قطعتك: ${ludoPosition} / 24</div>
+ <div class="ludo-board">${cells.map(c=>`<div class="ludo-cell">${c}</div>`).join('')}</div>
+ <div class="status" id="diceStatus">ارمِ النرد للبدء</div>
+ <div style="text-align:center"><button class="primary" onclick="rollLudo()">🎲 رمي النرد</button></div>
+ <p class="muted">مسار تجريبي للاعب واحد على نفس الجهاز.</p></div>`);
+}
+function rollLudo(){
+ let dice=Math.floor(Math.random()*6)+1;
+ ludoPosition=Math.min(24,ludoPosition+dice);
+ renderLudo();
+ document.getElementById('diceStatus').textContent='نتيجة النرد: '+dice+(ludoPosition===24?' — وصلت للنهاية! 🏆':'');
+}
+
+const pieces={
+ w:['♜','♞','♝','♛','♚','♝','♞','♜','♟','♟','♟','♟','♟','♟','♟','♟'],
+ b:['♖','♘','♗','♕','♔','♗','♘','♖','♙','♙','♙','♙','♙','♙','♙','♙']
+};
+let chess=[];
+function startChess(){
+ chess=Array(64).fill('');
+ for(let i=0;i<8;i++){chess[i]=pieces.b[i];chess[i+8]='♟';chess[48+i]='♙';chess[56+i]=pieces.w[i]}
+ chessTurn='w';chessSelected=null;renderChess();
+}
+function renderChess(){
+ let html='';
+ for(let i=0;i<64;i++){
+  let r=Math.floor(i/8),c=i%8;
+  html+=`<button class="chess-cell ${(r+c)%2?'dark':'light'}" onclick="chessClick(${i})">${chess[i]}</button>`;
+ }
+ area(`<div class="panel"><h3 style="text-align:center">♟️ الشطرنج</h3>
+ <div class="status">الدور: ${chessTurn==='w'?'الأبيض':'الأسود'}</div>
+ <div class="board chess-board">${html}</div>
+ <div style="text-align:center"><button class="secondary" onclick="startChess()">إعادة اللعب</button></div>
+ <p class="muted">لوحة تجريبية لتحريك القطع بالتناوب؛ لا تتحقق هذه النسخة من جميع قواعد الشطرنج القانونية.</p></div>`);
+}
+function chessClick(i){
+ if(chessSelected===null){
+  if(!chess[i])return;
+  chessSelected=i;
+  document.querySelectorAll('.chess-cell')[i].style.outline='3px solid #32aaff';
+ }else{
+  chess[i]=chess[chessSelected];chess[chessSelected]='';
+  chessSelected=null;chessTurn=chessTurn==='w'?'b':'w';renderChess();
+ }
+}
+</script>
+</body>
+</html>
